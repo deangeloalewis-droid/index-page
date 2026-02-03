@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeAngelo A. Lewis — Cybersecurity Program Manager & SAFe RTE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0b0d;
+    --surface: #131416;
+    --surface2: #1a1b1e;
+    --border: #2a2c30;
+    --text: #e8e8ea;
+    --text-dim: #7a7c82;
+    --accent: #c8a96e;
+    --accent-dim: rgba(200,169,110,.15);
+    --accent2: #5b8dd9;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family:'DM Sans', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.1rem 2.5rem;
+    background:rgba(10,11,13,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .logo {
+    font-family:'Playfair Display', serif;
+    font-size:1.15rem; font-weight:600; color:var(--accent);
+    letter-spacing:.04em;
+  }
+  nav .nav-links { display:flex; gap:2rem; }
+  nav .nav-links a {
+    color:var(--text-dim); text-decoration:none;
+    font-size:.82rem; letter-spacing:.1em; text-transform:uppercase;
+    transition:color .25s;
+  }
+  nav .nav-links a:hover { color:var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:6rem 2rem 4rem;
+    position:relative;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 40%, rgba(200,169,110,.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 70%, rgba(91,141,217,.04) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-badge {
+    display:inline-block;
+    background:var(--accent-dim);
+    border:1px solid rgba(200,169,110,.3);
+    color:var(--accent);
+    font-size:.75rem; letter-spacing:.15em; text-transform:uppercase;
+    padding:.45rem 1.1rem; border-radius:30px;
+    margin-bottom:1.8rem;
+  }
+  .hero h1 {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(2.8rem,6vw,4.4rem);
+    font-weight:700; line-height:1.1;
+    color:#fff; position:relative;
+  }
+  .hero h1 .last { color:var(--accent); }
+  .hero .tagline {
+    margin-top:1.4rem;
+    font-size:1.05rem; color:var(--text-dim); font-weight:300;
+    max-width:600px; line-height:1.7;
+  }
+  .hero .divider {
+    width:60px; height:2px; background:var(--accent);
+    margin:2rem auto;
+  }
+  .hero .roles {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem;
+  }
+  .hero .role-tag {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:.78rem; letter-spacing:.07em;
+    padding:.4rem .9rem; border-radius:4px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding:5.5rem 2rem; }
+  .container { max-width:900px; margin:0 auto; }
+  .section-label {
+    font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:.6rem;
+  }
+  .section-title {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(1.7rem,3.2vw,2.2rem);
+    font-weight:600; color:#fff; margin-bottom:1rem;
+  }
+  .section-desc {
+    color:var(--text-dim); font-size:.93rem; max-width:620px; margin-bottom:2.8rem;
+  }
+
+  /* ── CLEARANCE STRIP ── */
+  .clearance-strip {
+    background:linear-gradient(135deg,#1a1205 0%,#131416 50%,#0f1520 100%);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:1.2rem 2rem; text-align:center;
+  }
+  .clearance-strip span {
+    display:inline-flex; align-items:center; gap:.55rem;
+    font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .clearance-strip .dot {
+    width:9px; height:9px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px var(--accent);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── STATS ROW ── */
+  .stats {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1.2rem;
+    margin-bottom:3rem;
+  }
+  .stat {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.4rem 1rem; text-align:center;
+  }
+  .stat .num {
+    font-family:'Playfair Display', serif;
+    font-size:1.8rem; font-weight:700; color:var(--accent);
+  }
+  .stat .label {
+    font-size:.72rem; color:var(--text-dim); margin-top:.25rem;
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:2.8rem;
+  }
+  .about-text p {
+    color:var(--text-dim); font-size:.93rem; margin-bottom:1rem; line-height:1.8;
+  }
+  .about-text p strong { color:var(--text); }
+  .about-side .edu-card, .about-side .clearance-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.4rem; margin-bottom:1rem;
+  }
+  .about-side .card-label {
+    font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:.6rem;
+  }
+  .about-side .card-title { font-size:.92rem; color:#fff; font-weight:500; }
+  .about-side .card-sub { font-size:.78rem; color:var(--text-dim); margin-top:.2rem; }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before {
+    content:''; position:absolute; left:.85rem; top:0; bottom:0;
+    width:1px; background:var(--border);
+  }
+  .exp-card {
+    position:relative; margin-bottom:2.2rem;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.6rem 1.6rem 1.6rem 1.8rem;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  .exp-card:hover {
+    border-color:rgba(200,169,110,.35);
+    box-shadow:0 4px 24px rgba(0,0,0,.25);
+  }
+  .exp-card::before {
+    content:''; position:absolute; left:-1.22rem; top:1.85rem;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--accent); border:3px solid var(--bg);
+    box-shadow:0 0 0 2px var(--accent);
+  }
+  .exp-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; }
+  .exp-title { font-size:1.02rem; font-weight:600; color:#fff; }
+  .exp-company { font-size:.82rem; color:var(--accent); margin-top:.15rem; }
+  .exp-date {
+    font-size:.74rem; color:var(--text-dim);
+    background:var(--surface2); padding:.28rem .65rem; border-radius:4px;
+    white-space:nowrap;
+  }
+  .exp-client {
+    display:inline-block; margin-top:.45rem;
+    font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent2); background:rgba(91,141,217,.1);
+    padding:.2rem .55rem; border-radius:3px;
+  }
+  .exp-bullets { margin-top:.9rem; list-style:none; }
+  .exp-bullets li {
+    color:var(--text-dim); font-size:.85rem; padding:.22rem 0;
+    padding-left:1rem; position:relative; line-height:1.55;
+  }
+  .exp-bullets li::before {
+    content:'›'; position:absolute; left:0;
+    color:var(--accent); font-weight:600;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.6rem; }
+  .skill-group {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.5rem;
+  }
+  .skill-group h4 {
+    font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:.9rem;
+  }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:.45rem; }
+  .skill-tag {
+    background:var(--surface2); border:1px solid var(--border);
+    color:var(--text-dim); font-size:.74rem;
+    padding:.3rem .7rem; border-radius:4px;
+    transition:border-color .25s, color .25s;
+  }
+  .skill-tag:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+  .cert-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.1rem 1.3rem;
+    display:flex; align-items:center; gap:1rem;
+    transition:border-color .25s;
+  }
+  .cert-card:hover { border-color:rgba(200,169,110,.4); }
+  .cert-icon {
+    width:38px; height:38px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.95rem; flex-shrink:0;
+  }
+  .cert-icon.gold { background:rgba(200,169,110,.15); color:var(--accent); }
+  .cert-icon.blue { background:rgba(91,141,217,.15); color:var(--accent2); }
+  .cert-icon.green { background:rgba(80,180,120,.15); color:#50b478; }
+  .cert-name { font-size:.84rem; color:#fff; font-weight:500; }
+  .cert-issuer { font-size:.72rem; color:var(--text-dim); margin-top:.1rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  .achieve-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+  .achieve-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:1.4rem;
+  }
+  .achieve-card .ach-num {
+    font-family:'Playfair Display', serif;
+    font-size:1.6rem; font-weight:700; color:var(--accent);
+  }
+  .achieve-card .ach-label { font-size:.78rem; color:var(--text-dim); margin-top:.2rem; line-height:1.5; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background:linear-gradient(135deg,#111213 0%,#0a0b0d 100%);
+    border-top:1px solid var(--border);
+  }
+  .contact-inner {
+    max-width:700px; margin:0 auto; text-align:center;
+  }
+  .contact-inner .section-label { text-align:center; }
+  .contact-inner .section-title { text-align:center; }
+  .contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:2rem; }
+  .contact-link {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--surface); border:1px solid var(--border);
+    color:var(--text-dim); text-decoration:none;
+    font-size:.83rem; padding:.65rem 1.2rem; border-radius:6px;
+    transition:all .25s;
+  }
+  .contact-link:hover {
+    border-color:var(--accent); color:var(--accent);
+    background:var(--accent-dim);
+  }
+  .contact-link .icon { font-size:.92rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center; padding:2rem;
+    border-top:1px solid var(--border);
+    color:var(--text-dim); font-size:.74rem;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity:0; transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:680px){
+    nav { padding:.9rem 1.3rem; }
+    nav .nav-links { gap:1rem; }
+    nav .nav-links a { font-size:.72rem; }
+    .about-grid { grid-template-columns:1fr; }
+    .achieve-grid { grid-template-columns:1fr; }
+    .exp-header { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">D.A. Lewis</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- CLEARANCE STRIP -->
+<div class="clearance-strip">
+  <span><span class="dot"></span> Active DoD Secret Clearance</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Cybersecurity & Agile Leadership</div>
+  <h1>DeAngelo A.<br><span class="last">Lewis</span></h1>
+  <p class="tagline">Senior Cybersecurity Program Manager & SAFe Release Train Engineer driving secure, mission-critical transformations across the Department of Defense.</p>
+  <div class="divider"></div>
+  <div class="roles">
+    <span class="role-tag">SAFe RTE</span>
+    <span class="role-tag">PMP</span>
+    <span class="role-tag">CISM</span>
+    <span class="role-tag">CASP+</span>
+    <span class="role-tag">RMF / ATO</span>
+    <span class="role-tag">12+ Years DoD</span>
+    <span class="role-tag">11 Certifications</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem;">
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal"><div class="num">12+</div><div class="label">Years Experience</div></div>
+      <div class="stat reveal"><div class="num">$3M+</div><div class="label">Portfolios Managed</div></div>
+      <div class="stat reveal"><div class="num">15K+</div><div class="label">Endpoints Secured</div></div>
+      <div class="stat reveal"><div class="num">200+</div><div class="label">Personnel Trained</div></div>
+      <div class="stat reveal"><div class="num">40%</div><div class="label">Vuln. Reduction</div></div>
+      <div class="stat reveal"><div class="num">11</div><div class="label">Certifications</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">About</div>
+    <h2 class="section-title reveal">From Nuclear Engineering<br>to Cybersecurity Leadership</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>My journey into cybersecurity began in an unlikely place — deep in the nuclear engineering systems of Navy shipbuilding at Huntington Ingalls Industries. Working on submarine reactor instrumentation and control systems taught me something fundamental: <strong>when failure isn't an option, you need flawless processes, rigorous compliance, and teams that execute with precision.</strong></p>
+        <p>Over 12+ years, I've evolved into an enterprise-level leader at the intersection of <strong>cybersecurity program management</strong> and <strong>Agile transformation</strong> — securing mission-critical systems and building high-performing teams across the DoD, Navy, Army, Marine Corps, Joint Staff, NSWDG, and OPM.</p>
+        <p>I believe the strongest security posture comes when technical discipline meets organizational agility. Whether leading ATO lifecycles, coaching SAFe teams, or driving DevSecOps adoption, my focus is always on creating sustainable, measurable value aligned with mission objectives.</p>
+      </div>
+      <div class="about-side reveal">
+        <div class="edu-card">
+          <div class="card-label">Education</div>
+          <div class="card-title">B.S. in Cybersecurity</div>
+          <div class="card-sub">Southern New Hampshire University</div>
+        </div>
+        <div class="edu-card">
+          <div class="card-label">Prior Education</div>
+          <div class="card-title">Tidewater Community College</div>
+          <div class="card-sub">Newport News Apprentice School</div>
+        </div>
+        <div class="clearance-card" style="border-color:rgba(200,169,110,.3);">
+          <div class="card-label">Security Clearance</div>
+          <div class="card-title" style="color:var(--accent);">DoD Secret — Active</div>
+          <div class="card-sub">Department of Defense</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-label reveal">Career</div>
+    <h2 class="section-title reveal">Professional Experience</h2>
+    <p class="section-desc reveal">Progressive leadership across defense contractors and federal agencies — from hands-on engineering to enterprise program management.</p>
+    <div class="timeline">
+
+      <!-- Prime Technology -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">Senior Scrum Master / Project Manager</div><div class="exp-company">Prime Technology Inc</div></div>
+          <div class="exp-date">Aug 2025 – Present</div>
+        </div>
+        <span class="exp-client">Federal Contractor</span>
+        <ul class="exp-bullets">
+          <li>Leading Agile delivery for cybersecurity and IT modernization initiatives supporting federal compliance</li>
+          <li>Managing project schedules, budgets, risk registers, and stakeholder communications</li>
+          <li>Directing ATO sustainment, POA&M tracking, and continuous compliance monitoring across multiple information systems</li>
+        </ul>
+      </div>
+
+      <!-- PioneerTech -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">IT Project Manager / Cyber Assessment & Authorization Lead</div><div class="exp-company">PioneerTech</div></div>
+          <div class="exp-date">Nov 2024 – Jul 2025</div>
+        </div>
+        <span class="exp-client">JS J7 Navy Joint Staff</span>
+        <ul class="exp-bullets">
+          <li>Led cybersecurity compliance for Joint Staff systems through the full RMF lifecycle</li>
+          <li>Reduced vulnerability backlog by 35% through strategic POA&M prioritization</li>
+          <li>Accelerated patch compliance by 25% via automated tracking dashboards</li>
+          <li>Directed CCIR/CORA inspection audits and PKI readiness initiatives</li>
+          <li>Championed Agile transformation, improving team velocity by 30%</li>
+        </ul>
+      </div>
+
+      <!-- BigBear.ai -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">Cyber CND / ACAS Engineer</div><div class="exp-company">BigBear.ai</div></div>
+          <div class="exp-date">May 2024 – Nov 2024</div>
+        </div>
+        <span class="exp-client">Army G-3/5/7</span>
+        <ul class="exp-bullets">
+          <li>Engineered vulnerability scanning operations using ACAS across 15,000+ endpoints</li>
+          <li>Accelerated POA&M closure rate by 40% through automated workflows</li>
+          <li>Implemented Forescout NAC to enforce DoD Comply-to-Connect mandates</li>
+          <li>Integrated Trellix endpoint security, reducing malware dwell time</li>
+          <li>Delivered executive cyber risk reports identifying critical vulnerabilities</li>
+        </ul>
+      </div>
+
+      <!-- CACI -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">Chief Scrum Master / Release Train Engineer</div><div class="exp-company">CACI International Inc</div></div>
+          <div class="exp-date">Oct 2023 – May 2024</div>
+        </div>
+        <span class="exp-client">US Marine Corps TFSMS</span>
+        <ul class="exp-bullets">
+          <li>Served as RTE for $3M portfolio coordinating 5 Scrum teams and 50+ personnel</li>
+          <li>Increased PI predictability from 65% to 88% in two quarters</li>
+          <li>Streamlined CI/CD pipelines achieving 15% faster deployments</li>
+          <li>Trained 200+ personnel on SAFe 6.0 principles and DevSecOps</li>
+          <li>Reduced critical patching time by 40% through sprint integration</li>
+        </ul>
+      </div>
+
+      <!-- AMSG -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">Product Owner / Cyber Lead</div><div class="exp-company">AMSG</div></div>
+          <div class="exp-date">Feb 2023 – Feb 2024</div>
+        </div>
+        <span class="exp-client">Federal Contractor</span>
+        <ul class="exp-bullets">
+          <li>Served as Product Owner driving cybersecurity backlog prioritization and delivery</li>
+          <li>Managed cross-functional Agile teams aligned to enterprise security objectives</li>
+        </ul>
+      </div>
+
+      <!-- Raye IT / OPM & NSWDG -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">IT Project Manager / Knowledge Management Lead</div><div class="exp-company">Raye IT Solutions</div></div>
+          <div class="exp-date">2021 – 2023</div>
+        </div>
+        <span class="exp-client">OPM &amp; NSWDG</span>
+        <ul class="exp-bullets">
+          <li>Supported Office of Personnel Management (OPM) IT initiatives and compliance requirements</li>
+          <li>Led Knowledge Management systems for Naval Special Warfare Development Group (NSWDG)</li>
+          <li>Drove enterprise-wide documentation and process standardization</li>
+        </ul>
+      </div>
+
+      <!-- HII -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div><div class="exp-title">Nuclear Engineering / IT Roles</div><div class="exp-company">Huntington Ingalls Industries</div></div>
+          <div class="exp-date">~2010 – 2021</div>
+        </div>
+        <span class="exp-client">Navy Shipbuilding</span>
+        <ul class="exp-bullets">
+          <li>Began career in submarine reactor instrumentation and control systems</li>
+          <li>Transitioned into IT and cybersecurity roles supporting shipbuilding operations</li>
+          <li>Built foundational expertise in defense compliance and mission-critical systems engineering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">Expertise</div>
+    <h2 class="section-title reveal">Core Skills & Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h4>Cybersecurity</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">RMF</span><span class="skill-tag">ATO Lifecycle</span><span class="skill-tag">NIST 800-53/171</span>
+          <span class="skill-tag">FedRAMP</span><span class="skill-tag">CMMC 2.0</span><span class="skill-tag">FISMA</span>
+          <span class="skill-tag">POA&M Mgmt</span><span class="skill-tag">eMASS</span><span class="skill-tag">DISA STIG</span>
+          <span class="skill-tag">CCIR/CORA</span><span class="skill-tag">PKI</span><span class="skill-tag">C2C</span>
+          <span class="skill-tag">Incident Response</span><span class="skill-tag">Cloud Security</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Agile & Project Management</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">SAFe 6.0</span><span class="skill-tag">Release Train Engineer</span><span class="skill-tag">PI Planning</span>
+          <span class="skill-tag">Scrum Master</span><span class="skill-tag">Product Owner</span><span class="skill-tag">Kanban</span>
+          <span class="skill-tag">DevSecOps</span><span class="skill-tag">CI/CD</span><span class="skill-tag">LPM</span>
+          <span class="skill-tag">Portfolio Mgmt</span><span class="skill-tag">Risk Management</span><span class="skill-tag">Agile Coaching</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Tools & Platforms</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">ACAS / Tenable</span><span class="skill-tag">Nessus</span><span class="skill-tag">Splunk</span>
+          <span class="skill-tag">Forescout</span><span class="skill-tag">Trellix</span><span class="skill-tag">Jenkins</span>
+          <span class="skill-tag">GitLab</span><span class="skill-tag">Jira / Confluence</span><span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">PowerBI</span><span class="skill-tag">AWS</span><span class="skill-tag">Azure</span>
+          <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon gold">✦</div>
+        <div><div class="cert-name">Project Management Professional (PMP)</div><div class="cert-issuer">PMI</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon gold">✦</div>
+        <div><div class="cert-name">SAFe 6 Release Train Engineer (RTE)</div><div class="cert-issuer">Scaled Agile</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon gold">✦</div>
+        <div><div class="cert-name">Certified Information Security Manager (CISM)</div><div class="cert-issuer">ISACA</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon blue">✦</div>
+        <div><div class="cert-name">Advanced Security Practitioner (CASP+)</div><div class="cert-issuer">CompTIA</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon blue">✦</div>
+        <div><div class="cert-name">Cybersecurity Analyst (CySA+)</div><div class="cert-issuer">CompTIA</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon blue">✦</div>
+        <div><div class="cert-name">Security+</div><div class="cert-issuer">CompTIA</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon green">✦</div>
+        <div><div class="cert-name">SAFe Lean Portfolio Manager (LPM)</div><div class="cert-issuer">Scaled Agile</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon green">✦</div>
+        <div><div class="cert-name">Advanced Certified Scrum Master (A-CSM)</div><div class="cert-issuer">Scrum Alliance</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon green">✦</div>
+        <div><div class="cert-name">Certified Scrum Master (CSM)</div><div class="cert-issuer">Scrum Alliance</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon blue">✦</div>
+        <div><div class="cert-name">CCNA</div><div class="cert-issuer">Cisco</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon green">✦</div>
+        <div><div class="cert-name">Lean Six Sigma Green Belt</div><div class="cert-issuer">— </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY ACHIEVEMENTS -->
+<section>
+  <div class="container">
+    <div class="section-label reveal">Impact</div>
+    <h2 class="section-title reveal">Key Achievements</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card reveal">
+        <div class="ach-num">35–40%</div>
+        <div class="ach-label">Reduction in cybersecurity vulnerabilities through strategic POA&M prioritization and remediation</div>
+      </div>
+      <div class="achieve-card reveal">
+        <div class="ach-num">$800K+</div>
+        <div class="ach-label">Annual cost savings generated via Agile workflow optimization and process automation</div>
+      </div>
+      <div class="achieve-card reveal">
+        <div class="ach-num">88%</div>
+        <div class="ach-label">Program Increment predictability achieved — up from 65% in just two quarters</div>
+      </div>
+      <div class="achieve-card reveal">
+        <div class="ach-num">200+</div>
+        <div class="ach-label">Personnel trained on SAFe 6.0 and DevSecOps practices across multiple programs</div>
+      </div>
+      <div class="achieve-card reveal">
+        <div class="ach-num">15K+</div>
+        <div class="ach-label">Endpoints managed under continuous vulnerability scanning and compliance operations</div>
+      </div>
+      <div class="achieve-card reveal">
+        <div class="ach-num">40%</div>
+        <div class="ach-label">Faster POA&M closure rate through automated tracking workflows and sprint integration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label reveal">Get in Touch</div>
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="section-desc reveal" style="margin:0 auto 0;text-align:center;max-width:520px;">Open to leadership opportunities in cybersecurity program management and Agile transformation across the defense sector.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:deangelo.a.lewis@gmail.com" class="contact-link"><span class="icon">✉</span> Email</a>
+        <a href="#" class="contact-link"><span class="icon">in</span> LinkedIn</a>
+        <a href="#" class="contact-link"><span class="icon">⇳</span> Resume PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 DeAngelo A. Lewis — All rights reserved.</p>
+</footer>
+
+<!-- REVEAL SCRIPT -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
